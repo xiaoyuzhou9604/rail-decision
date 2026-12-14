@@ -166,12 +166,23 @@ def extension_analysis() -> pd.DataFrame:
 
 
 def keyword_extract(topk: int = 15) -> list:
-    """从政策要点中提取铁路相关关键词（jieba TF-IDF）。"""
+    """从政策要点中提取铁路相关关键词（jieba TF-IDF）。
+
+    若 jieba 的 IDF 词典不可用（云端环境偶发），回退为铁路词表的词频统计。
+    """
     corpus = " ".join(p["铁路要点"] + p["江苏影响"] for p in POLICIES)
     for w in RAIL_KEYWORDS:
         jieba.add_word(w)
-    words = jieba.analyse.extract_tags(corpus, topK=topk, withWeight=True)
-    return [(w, round(weight, 3)) for w, weight in words]
+    try:
+        words = jieba.analyse.extract_tags(corpus, topK=topk, withWeight=True)
+        if words:
+            return [(w, round(weight, 3)) for w, weight in words]
+    except Exception:
+        pass
+    # 回退：按铁路词表统计词频
+    result = [(w, corpus.count(w)) for w in RAIL_KEYWORDS if corpus.count(w) > 0]
+    result.sort(key=lambda x: -x[1])
+    return [(w, round(float(c), 3)) for w, c in result[:topk]]
 
 
 def level_distribution() -> dict:
