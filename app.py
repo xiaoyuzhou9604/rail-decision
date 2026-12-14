@@ -32,7 +32,7 @@ def kpi_row(items):
 
 def chart(fig):
     """统一套用深色主题后渲染图表。"""
-    st.plotly_chart(theme.apply_plotly_theme(fig), use_container_width=True)
+    st.plotly_chart(theme.apply_plotly_theme(fig), width="stretch")
 
 
 def risk_panel(risks):
@@ -241,7 +241,7 @@ if not st.session_state["entered"]:
     st.markdown('<div style="height:28px"></div>', unsafe_allow_html=True)
     _, col_b, _ = st.columns([1, 1, 1])
     with col_b:
-        if st.button("🚀 进入系统", key="enter_system", use_container_width=True):
+        if st.button("🚀 进入系统", key="enter_system", width="stretch"):
             st.session_state["entered"] = True
             st.rerun()
 
@@ -415,7 +415,7 @@ if page == "① 集团全景大屏":
 
     st.subheader("在建 / 拟建项目")
     st.caption("〔估算〕里程/时速为公开信息，投资额为估算")
-    st.dataframe(overview.project_dataframe(), use_container_width=True)
+    st.dataframe(overview.project_dataframe(), width="stretch")
 
     st.subheader("省际对标")
     st.caption("〔真实+估算〕江苏及对标省为2024公开数据，其余省份为估算")
@@ -463,7 +463,7 @@ elif page == "② 委托费核验":
         chart(fee_audit.trend_by_line_figure(df))
 
     st.subheader("异常费用清单")
-    st.dataframe(res["异常清单"], use_container_width=True)
+    st.dataframe(res["异常清单"], width="stretch")
 
 # ---------------------------------------------------------------------------
 # 模块三：工程业财联动审查
@@ -500,20 +500,20 @@ elif page == "③ 工程业财审查":
     st.divider()
     st.subheader("排他性条款扫描")
     if len(res["排他性条款"]):
-        st.dataframe(res["排他性条款"], use_container_width=True)
+        st.dataframe(res["排他性条款"], width="stretch")
     else:
         st.success("未发现排他性条款")
 
     st.divider()
     st.subheader("超概算预警")
     chart(project_audit.overbudget_figure(res["超概算预警"]))
-    st.dataframe(res["超概算预警"], use_container_width=True)
+    st.dataframe(res["超概算预警"], width="stretch")
 
     st.divider()
     st.subheader("变更签证异常检测")
     chart(project_audit.change_figure(res["变更签证"], res["变更签证异常"]))
     if len(res["变更签证异常"]):
-        st.dataframe(res["变更签证异常"], use_container_width=True)
+        st.dataframe(res["变更签证异常"], width="stretch")
     else:
         st.success("未发现变更金额突变")
 
@@ -562,7 +562,7 @@ elif page == "④ 债务沙盘推演":
     with z1:
         chart(debt_stress.biz_fin_waterfall(base_params))
     with z2:
-        st.dataframe(debt_stress.biz_fin_table(base_params), use_container_width=True)
+        st.dataframe(debt_stress.biz_fin_table(base_params), width="stretch")
 
     st.divider()
     c1, c2 = st.columns(2)
@@ -601,7 +601,7 @@ elif page == "④ 债务沙盘推演":
     chart(debt_stress.group_leverage_figure())
 
     with st.expander("查看现金流明细表"):
-        st.dataframe(df, use_container_width=True)
+        st.dataframe(df, width="stretch")
 
 # ---------------------------------------------------------------------------
 # 模块五：政策分析
@@ -617,22 +617,22 @@ elif page == "⑤ 政策分析":
         chart(policy.impact_matrix_figure())
     with c2:
         st.subheader("主题分布")
-        st.dataframe(policy.theme_distribution(), use_container_width=True)
+        st.dataframe(policy.theme_distribution(), width="stretch")
 
     st.divider()
     st.subheader("政策优先级清单")
     st.caption("按影响程度 × 紧迫度排序，分重点关注 / 跟进 / 储备三级")
-    st.dataframe(policy.priority_list(), use_container_width=True)
+    st.dataframe(policy.priority_list(), width="stretch")
 
     st.divider()
     st.subheader("政策落地责任矩阵")
     st.caption("每条政策 → 责任部门（谁去落地），实现“政策到人”")
     c1, c2 = st.columns([1.3, 1])
     with c1:
-        st.dataframe(policy.responsibility_matrix(), use_container_width=True)
+        st.dataframe(policy.responsibility_matrix(), width="stretch")
     with c2:
         st.subheader("部门任务量")
-        st.dataframe(policy.dept_workload(), use_container_width=True)
+        st.dataframe(policy.dept_workload(), width="stretch")
 
     st.divider()
     st.subheader("铁路相关政策关键词")
@@ -645,17 +645,17 @@ elif page == "⑤ 政策分析":
     st.dataframe(
         policy.policy_df(),
         column_config={"网址": st.column_config.LinkColumn("原文链接")},
-        use_container_width=True,
+        width="stretch",
     )
 
     st.divider()
     st.subheader("落地性分析解读")
     st.caption("铁路要点 → 对江苏铁路集团的影响 → 落地建议")
-    st.dataframe(policy.landing_analysis(), use_container_width=True)
+    st.dataframe(policy.landing_analysis(), width="stretch")
 
     st.divider()
     st.subheader("政策延伸")
-    st.dataframe(policy.extension_analysis(), use_container_width=True)
+    st.dataframe(policy.extension_analysis(), width="stretch")
 
 # ---------------------------------------------------------------------------
 # 模块六：产业布局
@@ -678,13 +678,13 @@ else:
         chart(industry.financial_figure())
     with c2:
         chart(industry.profit_loss_figure())
-    st.dataframe(industry.financial_df(), use_container_width=True)
+    st.dataframe(industry.financial_df(), width="stretch")
 
     st.divider()
     st.subheader("平行产业 · 土地综合开发")
     st.caption("〔模拟〕投入/收益/反哺为示例测算")
     chart(industry.land_figure())
-    st.dataframe(industry.land_df(), use_container_width=True)
+    st.dataframe(industry.land_df(), width="stretch")
 
     st.divider()
     st.subheader("延伸产业 · 多元业务营收")
@@ -694,4 +694,4 @@ else:
         chart(industry.extension_figure())
     with c2:
         chart(industry.extension_trend_figure())
-    st.dataframe(industry.extension_df(), use_container_width=True)
+    st.dataframe(industry.extension_df(), width="stretch")
